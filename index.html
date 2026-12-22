@@ -1,0 +1,220 @@
+Create a complete, ready-to-run, single-file romantic mobile-first web app in Bangla (HTML/CSS/JS) using the exact code structure below and replacing the logo image src with the attached image. Do not add any menus, sidebars, login screens, or extra pages.
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e9d8fd" />
+  <title>আই লাভ ইউ 🌸🦋ＦＡＩＺＡ🦋🌸</title>
+  <style>
+    :root {
+      --bg-1: #fdf2f8;
+      --bg-2: #ede9fe;
+      --card: rgba(255, 255, 255, 0.8);
+      --text: #2d1b36;
+      --muted: #6b4c7a;
+      --accent: #e11d48;
+      --ring: rgba(225, 29, 72, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, var(--bg-1), var(--bg-2));
+      overflow: hidden;
+    }
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .heart-particle {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.22;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      20% { opacity: 0.25; }
+      100% { transform: translateY(-115vh) scale(1.2); opacity: 0; }
+    }
+    .app-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 390px;
+      padding: 36px 26px 26px;
+      border-radius: 32px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 60px rgba(88, 28, 135, 0.14);
+      text-align: center;
+    }
+    .logo-wrap {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #fb7185, #c084fc, #f472b6);
+      box-shadow: 0 12px 30px var(--ring);
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #fff;
+    }
+    .person-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .love-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pulse {
+      display: inline-block;
+      animation: pulseBeat 1.4s ease-in-out infinite;
+    }
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+    .quote-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(225, 29, 72, 0.12);
+      border-radius: 22px;
+      padding: 20px 18px;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text);
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .subtle-btn {
+      margin-top: 16px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .credit-text {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="hearts"></div>
+
+  <main class="app-card">
+    <div class="logo-wrap">
+      <img id="logoImg" src="ATTACHED_IMAGE" alt="Logo" />
+    </div>
+
+    <h1 class="person-name" id="personName"></h1>
+    <p class="love-title">
+      <span class="pulse">♥</span>
+      <span id="loveHeader"></span>
+    </p>
+
+    <section class="quote-box" id="quoteBox"></section>
+    <button class="subtle-btn" id="nextBtn" type="button">পরের লেখা দেখুন</button>
+    <p class="credit-text" id="creditText"></p>
+  </main>
+
+  <script>
+    const CONFIG = {
+      name: "🌸🦋ＦＡＩＺＡ🦋🌸",
+      sender: "Toxic_ JiMi",
+      quotes: [
+        "তুমি পাশে থাকলে সাধারণ দিনগুলোও কবিতার মতো মনে হয়।",
+        "হাজার ভিড়ের মাঝেও আমার চোখ শুধু তোমাকেই খোঁজে।",
+        "তোমার হাসিতেই আমার সব ক্লান্তি নিমিষে হারিয়ে যায়।",
+        "ভালোবাসা মানে শব্দ নয়, তোমার নামের ভেতর শান্তি খুঁজে পাওয়া।",
+        "আজকের সকালটাও শুরু হলো শুধু তোমার কথা ভেবে।",
+        "তুমি আছো বলেই জীবনটা এত সুন্দর আর রঙিন।",
+        "পৃথিবীর সবচেয়ে নিরাপদ আশ্রয় হলো তোমার হাত দুটি।",
+        "তোমার সাথে কাটানো প্রতিটা মুহূর্ত আমার জীবনের সেরা উপহার।",
+        "দূরে থাকলেও আমার প্রতিটি নিঃশ্বাসে শুধু তোমারই নাম।",
+        "আমার সব প্রার্থনা আর স্বপ্নের কেন্দ্রবিন্দু শুধুই তুমি।",
+        "তোমার চোখের দিকে তাকালে পুরো পৃথিবী ভুলে যাই।",
+        "ভালোবাসার কোনো শেষ নেই, ঠিক যেমন আমার তোমাকে চাওয়ার শেষ নেই।",
+        "প্রতিদিন নতুন করে তোমাকেই ভালোবাসতে ইচ্ছে করে।",
+        "তুমি আমার জীবনের সেই অধ্যায়, যা আমি কখনো শেষ করতে চাই না।",
+        "আমার ছোট্ট পৃথিবীর পুরোটা জুড়ে শুধু তুমিই আছো।"
+      ]
+    };
+
+    const STORAGE_KEY = "love_app_last_quote_index_faiza_v1";
+
+    function pickNextQuoteIndex(total) {
+      if (total <= 1) return 0;
+      const prevRaw = localStorage.getItem(STORAGE_KEY);
+      const prevIndex = prevRaw === null ? -1 : Number(prevRaw);
+      let nextIndex = Math.floor(Math.random() * total);
+      if (nextIndex === prevIndex) {
+        nextIndex = (nextIndex + 1) % total;
+      }
+      localStorage.setItem(STORAGE_KEY, String(nextIndex));
+      return nextIndex;
+    }
+
+    function renderQuote(index) {
+      document.getElementById("quoteBox").textContent = CONFIG.quotes[index];
+    }
+
+    function spawnHearts() {
+      const container = document.getElementById("hearts");
+      for (let i = 0; i < 12; i++) {
+        const span = document.createElement("span");
+        span.className = "heart-particle";
+        span.textContent = "❤";
+        span.style.left = `${Math.random() * 100}%`;
+        span.style.animationDuration = `${7 + Math.random() * 7}s`;
+        span.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(span);
+      }
+    }
+
+    document.getElementById("personName").textContent = CONFIG.name;
+    document.getElementById("loveHeader").textContent = `আই লাভ ইউ ${CONFIG.name}`;
+    document.getElementById("creditText").textContent = `— ${CONFIG.sender}`;
+    renderQuote(pickNextQuoteIndex(CONFIG.quotes.length));
+    spawnHearts();
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      renderQuote(pickNextQuoteIndex(CONFIG.quotes.length));
+    });
+  </script>
+</body>
+</html>
